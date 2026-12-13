@@ -58,6 +58,10 @@ npm run test:smoke
 
 `npm test` и `npm run test:regression` запускают наборы серверной версии. `npm run test:visual` и `npm run test:e2e` запускают разные наборы. Для Pages сначала выполните `npm run build:pages`, затем `npm run test:pages`: тест проверяет уже собранный `dist/` и не пересобирает сайт. Сценарии, зависимости и границы проверок описаны в [TESTS.md](TESTS.md).
 
+## Непрерывная проверка
+
+`Verify` запускает наборы на каждом PR и push в `main`. Публикация `dist/` идёт только из успешной проверки `main`; `deploy` не пересобирает сайт.
+
 ## Лицензия
 
 Код распространяется по лицензии MIT. Полный текст — в [LICENSE](LICENSE).
