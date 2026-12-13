@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конспект → HTML-презентация</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Конспект → HTML-презентация</h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Редактор конспекта">
+      <div class="panel-head">
+        <label for="note">Конспект</label>
+        <span id="dirty-flag" class="flag">…</span>
+      </div>
+      <textarea id="note" spellcheck="false" placeholder="# Заголовок слайда&#10;Обычный текст.&#10;---&#10;Следующий слайд."></textarea>
+
+      <div class="controls">
+        <div class="control-group file-group">
+          <label for="file-input">Загрузить .md / .txt:</label>
+          <input type="file" id="file-input" accept=".md,.txt,text/plain,text/markdown">
+        </div>
+
+        <fieldset class="control-group">
+          <legend>Тема</legend>
+          <label><input type="radio" name="theme" value="light"> Светлая</label>
+          <label><input type="radio" name="theme" value="dark"> Тёмная</label>
+        </fieldset>
+
+        <div class="control-group">
+          <button type="button" id="btn-preview">Предпросмотр</button>
+          <button type="button" id="btn-save">Сохранить черновик</button>
+          <button type="button" id="btn-build" class="primary">Собрать HTML</button>
+        </div>
+      </div>
+
+      <p id="messages" class="messages" role="status" aria-live="polite"></p>
+
+      <div id="output-box" class="output-link" hidden>
+        <span>Последний собранный HTML:</span>
+        <a id="link-open" target="_blank" rel="noopener">открыть</a>
+        <a id="link-download" download="presentation.html">скачать</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Предпросмотр презентации">
+      <div class="panel-head">
+        <h2>Предпросмотр</h2>
+      </div>
+      <p id="preview-empty" class="muted">
+        Нажмите «Предпросмотр», чтобы построить презентацию из текущего текста и выбранной темы.
+        Предпросмотр не записывает файлы, не сохраняет черновик и не меняет последний собранный HTML.
+      </p>
+      <iframe id="preview-frame" title="Предпросмотр презентации" sandbox="allow-scripts" hidden></iframe>
+      <details id="html-source" hidden>
+        <summary>Точный HTML предпросмотра как текст</summary>
+        <textarea id="html-text" readonly spellcheck="false"></textarea>
+      </details>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Формат: строка «# » — заголовок; строка ровно «---» — разделитель слайдов; блок «```» — код; блок «```quiz» — квиз.</span>
+    <span id="store-description"></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

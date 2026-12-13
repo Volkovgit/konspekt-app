@@ -1,0 +1,35 @@
+# Local application data and generated files
+/presentations/
+/data/
+/output/
+/dist/
+node_modules/
+playwright-report/
+playwright/.cache/
+test-results/
+blob-report/
+coverage/
+*.log
+
+# Course material and local tooling
+/Занятие*/
+/Инструкции для ИИ*/
+/.lecture*-build/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.local
+*.local.*
+
+# Local credentials and settings
+.env
+.env.*
+.envrc
+.npmrc
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
